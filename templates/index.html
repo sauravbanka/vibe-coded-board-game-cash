@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Board Game Money Tracker - Join Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/index.js') }}" defer></script>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>💰 Board Game Money Tracker</h1>
+            <p class="subtitle">Track money in your board games with friends!</p>
+            
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab('create', event)">Create Game</button>
+                <button class="tab-btn" onclick="showTab('join', event)">Join Game</button>
+            </div>
+            
+            <!-- Create Game Tab -->
+            <div id="create-tab" class="tab-content active">
+                <form id="create-form">
+                    <div class="form-group">
+                        <label for="create-player-name">Your Name:</label>
+                        <input type="text" id="create-player-name" required placeholder="Enter your name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Game Mode:</label>
+                        <div class="mode-options">
+                            <div class="mode-option">
+                                <input type="radio" id="seen-mode" name="seen-mode" value="true" checked>
+                                <label for="seen-mode">Seen Mode (All balances visible)</label>
+                            </div>
+                            <div class="mode-option">
+                                <input type="radio" id="unseen-mode" name="seen-mode" value="false">
+                                <label for="unseen-mode">Unseen Mode (Only own balance visible)</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Banker Mode:</label>
+                        <div class="mode-options">
+                            <div class="mode-option">
+                                <input type="radio" id="admin-banker" name="banker-mode" value="false" checked>
+                                <label for="admin-banker">Admin Banker (Only admin can do bank transfers)</label>
+                            </div>
+                            <div class="mode-option">
+                                <input type="radio" id="everyone-banker" name="banker-mode" value="true">
+                                <label for="everyone-banker">Everyone Banker (All players can do bank transfers)</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Create New Game</button>
+                </form>
+            </div>
+            
+            <!-- Join Game Tab -->
+            <div id="join-tab" class="tab-content">
+                <form id="join-form">
+                    <div class="form-group">
+                        <label for="join-player-name">Your Name:</label>
+                        <input type="text" id="join-player-name" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="session-code">Session Code:</label>
+                        <input type="text" id="session-code" required placeholder="Enter 6-digit code" maxlength="6" pattern="[A-Z0-9]{6}">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Join Game</button>
+                </form>
+            </div>
+            
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+</body>
+</html>
