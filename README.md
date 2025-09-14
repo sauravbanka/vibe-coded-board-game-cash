@@ -1,5 +1,7 @@
 # Board Game Money Tracker
 
+** THIS IS HEAVILY VIBE CODED FOR ME TO GET FAMILIAR WITH CURSOR. IT HAS BEEN COMPLETED UNDER <10minutes OF EFFORT. **
+
 A real-time money tracking application for board games, built with Flask and Socket.IO. Perfect for games like Monopoly, where players need to track money transfers between each other and the bank.
 
 ## Features
